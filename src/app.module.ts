@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-
+import { ProxyCommand } from './proxy.command';
+import { CacheService } from './cache/cache.service';
+import { ProductsController } from './products/products.controller';
+import { HttpModule } from '@nestjs/axios';
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [ProductsController],
+  imports: [HttpModule],
+  providers: [ProxyCommand, CacheService],
 })
 export class AppModule {}
