@@ -14,16 +14,17 @@ export class ProductsController {
 
   @All('*')
   getAll(@Req() req): Observable<any> {
-    const urlPath = req.url;
-    const method = req.method;
-    const origin = this.cacheService.getUrl() + urlPath;
-    const cache = this.cacheService.get(`${method}:${urlPath}`);
+    const urlPath = req.url; // <--Obtenemos la URL del request
+    const method = req.method; // <--Obtenemos el método del request
+    const origin = this.cacheService.getUrl() + urlPath; // <--Obtenemos la URL de origen
+    const cache = this.cacheService.get(`${method}:${urlPath}`); // <--Obtenemos la respuesta de la cache
     if (cache) {
+      // <--Si ya hay información en la cache
       console.log('cache hit', cache);
       return of(cache);
     }
     console.log('cache miss', origin);
-
+    // <--Si no hay información en la cache, reenvía la request al servidor origen
     return this.httpService.get(origin).pipe(
       map((res) => res.data),
       tap((data) => this.cacheService.set(`${method}:${urlPath}`, data)),

@@ -7,17 +7,21 @@ export class CacheService {
   private url: string;
 
   set(key: string, data: any) {
+    // <--Método para setear la cache
     this.cache.set(key, data);
   }
 
   get(key: string) {
+    // <--Método para obtener la cache
     return this.cache.get(key);
   }
 
   getUrl() {
+    // <--Método para obtener la URL de origen
     return this.url;
   }
   setUrl(url: string) {
+    // <--Método para setear la URL de origen
     this.url = url;
   }
 
